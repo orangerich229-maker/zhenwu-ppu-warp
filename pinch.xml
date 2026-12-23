@@ -1,0 +1,34 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<mujoco model="friction_gate">
+ <option timestep="0.0005" iterations="12" ls_iterations="20" cone="elliptic" impratio="2">
+  <!-- Use the box-specific contact routine on both backends for this fixture. -->
+  <flag nativeccd="disable"/>
+ </option>
+ <default>
+  <geom condim="3" solref=".006 1" solimp=".95 .99 .001" friction="1 .002 .0001"/>
+ </default>
+ <worldbody>
+  <geom name="table" type="plane" size=".4 .4 .01"/>
+  <body name="load" pos="0 0 .025">
+   <freejoint/>
+   <geom name="block" type="box" size=".02 .018 .025" mass=".08"/>
+  </body>
+  <body name="slider" pos="0 0 .031" gravcomp="1">
+   <joint name="lift" type="slide" axis="0 0 1" damping="3"/>
+   <inertial pos="0 0 0" mass=".08" diaginertia=".0001 .0001 .0001"/>
+   <body name="left" pos="-.049 0 0" gravcomp="1">
+    <joint name="l" type="slide" axis="1 0 0" damping=".5"/>
+    <geom type="box" size=".006 .022 .021" mass=".035"/>
+   </body>
+   <body name="right" pos=".049 0 0" gravcomp="1">
+    <joint name="r" type="slide" axis="-1 0 0" damping=".5"/>
+    <geom type="box" size=".006 .022 .021" mass=".035"/>
+   </body>
+  </body>
+ </worldbody>
+ <actuator>
+  <position joint="lift" kp="1400" kv="26"/>
+  <position joint="l" kp="650" kv="6"/>
+  <position joint="r" kp="650" kv="6"/>
+ </actuator>
+</mujoco>

@@ -1,0 +1,8 @@
+.ppu/
+.venv/
+__pycache__/
+*.py[cod]
+*.whl
+*.so
+*.o
+*.log

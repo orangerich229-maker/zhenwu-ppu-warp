@@ -1,0 +1,23 @@
+Zhenwu PPU Warp
+Copyright 2026 欧瑞琦 (orangerich229-maker)
+https://github.com/orangerich229-maker/zhenwu-ppu-warp
+
+This project provides independent build scripts, a compatibility patch and
+validation examples. The patch targets the following Apache-2.0 sources
+from NVIDIA Warp v1.12.0 and includes short matching excerpts from them.
+
+    warp/native/warp.cu
+    warp/native/array.h
+    warp/_src/context.py
+
+Copyright (c) 2022 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+https://github.com/NVIDIA/warp/tree/v1.12.0
+
+Local modifications implement single-stream graph handling and a JIT
+initialization workaround, and omit optional volume bindings. Original
+copyright headers are retained in the locally modified files.
+
+MuJoCo and MuJoCo Warp are separate Apache-2.0 dependencies maintained
+by their respective contributors. The PPU SDK, drivers, binary wheels and
+compiled libraries are not distributed in this repository. Their licenses
+and any third-party notices remain applicable to those components.
